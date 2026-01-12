@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env/
+.env.*
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (optional – depends on project)
+data/raw/
+data/interim/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
