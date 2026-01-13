@@ -1,26 +1,19 @@
 import streamlit as st
-import pandas as pd
-
-st.set_page_config(page_title="Tailor Assignment", layout="wide")
-
-if not st.session_state.get("authenticated"):
-    st.switch_page("pages/login.py")
+from src.storage import add_assignment, fetch_all
 
 st.title("🧵 Tailor Assignment")
 
-df = pd.DataFrame({
-    "Tailor Name": ["Ayu", "Budi", "Sari"],
-    "Current Jobs": [12, 8, 15],
-    "Status": ["Busy", "Available", "Busy"]
-})
+tailor = st.selectbox("Tailor", ["Ayu", "Budi", "Sari"])
+pieces = st.number_input("Pieces", min_value=1)
+deadline = st.date_input("Deadline")
+salary = st.number_input("Salary (Rp)", min_value=0)
 
-st.dataframe(df, use_container_width=True)
+if st.button("Send Work Request"):
+    add_assignment(tailor, pieces, str(deadline), salary)
+    st.success("📨 Work request sent (via WhatsApp bot)")
 
 st.divider()
 
-st.subheader("Assign New Job")
-tailor = st.selectbox("Select Tailor", df["Tailor Name"])
-jobs = st.number_input("Number of Pieces", min_value=1, step=1)
-
-if st.button("Assign"):
-    st.success(f"Assigned {jobs} pieces to {tailor}")
+st.subheader("Assignment Status")
+rows = fetch_all()
+st.dataframe(rows)
